@@ -1,0 +1,44 @@
+EV Battery Warranty Policy
+
+STANDARD WARRANTY (all products)
+Duration: 8 years or 160,000 km, whichever comes first
+Coverage: Manufacturing defects, BMS failures, capacity
+loss below 70% of original rated capacity
+Claim process: Submit claim via authorized dealer or
+directly to AutoVolt Service Center with proof of
+purchase and vehicle identification number (VIN)
+Response time: Initial assessment within 5 business days
+Resolution: Repair or replacement at AutoVolt discretion
+
+EXTENDED WARRANTY (optional upgrade)
+Duration: Additional 4 years (total 12 years) or
+250,000 km, whichever comes first
+Cost: €2,500 one-time fee
+Coverage: All standard warranty items plus wear and tear
+degradation below 75% capacity, roadside assistance,
+and loaner battery during repair
+Eligibility: Must be purchased within first 2 years
+of original battery purchase
+Response time: Priority assessment within 2 business days
+
+PREMIUM WARRANTY (included with PowerCore 120 Pro)
+Duration: 10 years or 300,000 km, whichever comes first
+Coverage: All extended warranty items plus annual
+battery health check, free firmware updates, and
+dedicated account manager
+Response time: Same-day assessment for critical faults
+
+WARRANTY EXCLUSIONS
+- Physical damage caused by accidents or misuse
+- Damage caused by unauthorized modifications
+- Capacity loss due to improper charging habits
+  (e.g. consistently charging to 100% and storing)
+- Water damage beyond IP67 rating
+- Use outside specified operating temperature range
+
+WARRANTY CLAIM REQUIREMENTS
+- Original proof of purchase
+- Vehicle Identification Number (VIN)
+- Fault description and fault codes if available
+- Service history records
+- Authorized dealer inspection report

@@ -1,0 +1,69 @@
+Customer Account Profiles
+
+ACCOUNT 001
+Name: Yeon-Jeong Dullin 
+Email: yeon.dullin@hotmail.com
+VIN: AVTA5-2022-TM-00451
+Vehicle: AutoVolt A5
+Battery model: PowerCore 90
+Battery serial number: PC90-2022-1823
+Purchase date: March 2022
+Warranty type: Standard (expires March 2030)
+Extended warranty eligible: No (2-year purchase window closed)
+Loyalty tier: Gold
+Service history:
+- June 2023: Fault code E204 resolved via conditioning cycle
+- January 2024: Firmware update to v3.1.0 applied (SB-003)
+- November 2024: Routine health check — capacity at 91%
+Open issues: None
+Upgrade eligibility: PowerCore 120 Pro (compatible vehicle)
+Notes: Gold tier customer, 2 service cases in 18 months.
+Monitor for upsell opportunity to PowerCore 120 Pro
+when Q3 2026 availability confirmed.
+
+ACCOUNT 002
+Name: Sofia Rossi
+Email: sofia.rossi@fleetmail.it
+VIN: AVTA3-2023-SR-00892
+Vehicle: AutoVolt A3
+Battery model: PowerCore 60
+Battery serial number: PC60-2023-0341
+Purchase date: September 2023
+Warranty type: Standard (expires September 2031)
+Extended warranty eligible: Yes (within 2-year window,
+expires September 2025)
+Loyalty tier: Silver
+Service history:
+- February 2024: Cold weather performance complaint,
+  firmware update v2.4.0 applied (SB-004)
+Open issues: Extended warranty offer not yet accepted
+Upgrade eligibility: PowerCore 90 (compatible vehicle)
+Notes: Silver tier, single vehicle, cold climate location
+(Milan). Extended warranty eligibility closes September
+2025 — priority outreach recommended. PowerCore 90
+upgrade addresses cold weather performance concern.
+
+ACCOUNT 003
+Name: AutoFleet GmbH
+Contact: Klaus Weber
+Email: k.weber@autofleet.de
+VIN: Multiple (see fleet register)
+Vehicles: 8x AutoVolt A7
+Battery model: PowerCore 90 (8 units)
+Purchase date: Various (2022-2023)
+Warranty type: Standard on all units
+Extended warranty eligible: 3 units still within
+2-year purchase window
+Loyalty tier: Platinum
+Service history:
+- 4 service cases across fleet in 2024 (E204 and
+  SB-003 related, all resolved)
+- Annual fleet health check completed January 2025 —
+  all units above 88% capacity
+Open issues: 3 units extended warranty offer pending
+Upgrade eligibility: PowerCore 120 Pro (compatible
+vehicles, fleet pricing applies)
+Notes: Platinum tier fleet customer. High value account.
+3 extended warranty units closing eligibility in 2025.
+Fleet pricing: 10% discount applies. Escalate any
+dissatisfaction immediately to key account manager.

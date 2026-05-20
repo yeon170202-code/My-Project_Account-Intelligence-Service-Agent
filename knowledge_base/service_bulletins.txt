@@ -1,0 +1,70 @@
+EV Battery Service Bulletins
+
+BULLETIN SB-001: Capacity Degradation Above Normal Rate
+Affected products: PowerCore 60, PowerCore 90
+Symptoms: Battery capacity drops below 80% within
+first 1,000 charge cycles
+Root cause: BMS calibration error in firmware
+versions prior to v2.3.1
+Resolution: OTA firmware update to v2.3.1 or later.
+If capacity does not recover within 30 days post-update,
+battery qualifies for warranty replacement.
+Action: Check firmware version via remote diagnostics.
+Push OTA update if required. Schedule follow-up
+health check after 30 days.
+
+BULLETIN SB-002: Fault Code E204 — Cell Imbalance
+Affected products: All PowerCore models
+Symptoms: Fault code E204 displayed on vehicle dashboard,
+reduced range, reduced charging speed
+Root cause: Cell group imbalance due to temperature
+cycling in extreme climates
+Resolution: Full battery conditioning cycle via
+AutoVolt Service Tool (AST). If fault persists after
+2 conditioning cycles, replace affected cell module.
+Action: Do not attempt repair without AST software.
+Cell module replacement covered under standard warranty
+if vehicle operated within specified temperature range.
+
+BULLETIN SB-003: Charging Interruption at High SOC
+Affected products: PowerCore 90, PowerCore 120 Pro
+Symptoms: Charging stops unexpectedly above 90%
+state of charge (SOC)
+Root cause: BMS safety threshold misconfiguration
+in early production units (serial numbers
+PC90-2023-0001 to PC90-2023-4500)
+Resolution: OTA firmware update to v3.1.0 or later
+resolves issue for 95% of affected units. Remaining
+5% require BMS module replacement.
+Action: Check serial number and firmware version.
+Push OTA update. If issue persists after update,
+schedule BMS module replacement under warranty.
+
+BULLETIN SB-004: Reduced Performance in Cold Weather
+Affected products: PowerCore 60
+Symptoms: Range reduction of more than 40% at
+temperatures below -10°C
+Root cause: LFP chemistry characteristic — expected
+behavior but exceeds normal range in early units
+Resolution: Firmware update to v2.4.0 improves
+thermal management and reduces cold weather impact
+to expected 20-25% range reduction.
+Action: Inform customer this is partially expected
+behavior for LFP chemistry. Apply firmware update.
+If customer dissatisfied, offer upgrade assessment
+to PowerCore 90 (NMC chemistry performs better
+in cold climates).
+
+BULLETIN SB-005: BMS Communication Error — Fault Code E501
+Affected products: All PowerCore models
+Symptoms: Fault code E501, vehicle unable to start,
+complete loss of battery communication
+Root cause: BMS hardware failure
+Severity: CRITICAL — vehicle inoperable
+Resolution: Immediate BMS module replacement required.
+Do not attempt OTA update. Covered under standard
+warranty regardless of vehicle age if no physical
+damage present.
+Action: Prioritize case. Arrange collection or mobile
+service unit if vehicle is immobile. Target resolution
+within 48 hours.

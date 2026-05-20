@@ -1,0 +1,59 @@
+Pricing and Upgrade Tiers
+
+BATTERY PRICING (standard)
+PowerCore 60: €12,000 (including installation)
+PowerCore 90: €18,500 (including installation)
+PowerCore 120 Pro: €28,000 (including installation,
+available Q3 2026, pre-orders open)
+
+EXTENDED WARRANTY PRICING
+Standard to Extended (PowerCore 60): €1,800
+Standard to Extended (PowerCore 90): €2,500
+Standard to Extended (PowerCore 120 Pro): €3,200
+Must be purchased within 2 years of original
+battery purchase date.
+
+UPGRADE PRICING (battery trade-in credit applied)
+PowerCore 60 → PowerCore 90:
+  List price: €18,500
+  Trade-in credit: €3,000
+  Net customer cost: €15,500
+  Installation: Included
+  Lead time: 1 business day
+
+PowerCore 90 → PowerCore 120 Pro:
+  List price: €28,000
+  Trade-in credit: €5,000
+  Net customer cost: €23,000
+  Installation: Included
+  Lead time: 1 business day
+  Availability: Q3 2026
+
+LOYALTY DISCOUNTS (applied on top of standard pricing)
+Silver tier: No discount
+Gold tier: 3% on upgrades and extended warranty
+Platinum tier: 7% on upgrades and extended warranty
+
+FLEET DISCOUNTS (applied on top of loyalty discounts)
+3-5 vehicles: 5%
+6-10 vehicles: 10%
+11+ vehicles: Custom — escalate to key account manager
+
+EXAMPLE PRICING CALCULATION
+Customer: AutoFleet GmbH (Platinum, 8 vehicles)
+Product: Extended warranty for PowerCore 90
+List price: €2,500 per unit
+Platinum discount (7%): -€175
+Fleet discount (10%): -€232.50
+Final price per unit: €2,092.50
+Total for 3 eligible units: €6,277.50
+
+SERVICE PRICING (out of warranty)
+BMS module replacement: €1,200 (labour included)
+Cell module replacement: €2,800 (labour included)
+Full battery replacement (out of warranty):
+  PowerCore 60: €9,500
+  PowerCore 90: €15,000
+  PowerCore 120 Pro: €24,000
+Firmware update (out of warranty): €150
+Annual health check: €250

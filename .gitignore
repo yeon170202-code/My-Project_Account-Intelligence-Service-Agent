@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Vector store
+chroma_db/
+
+# Logs
+logs/
+agent_runs.log
+errors.log
+
+# OS
+.DS_Store

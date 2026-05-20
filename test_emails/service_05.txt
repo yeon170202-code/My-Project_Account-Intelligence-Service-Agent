@@ -1,0 +1,24 @@
+critical fault E501
+
+From: k.weber@autofleet.de
+Subject: URGENT — Vehicle completely inoperable, fault code E501
+Date: May 2026
+
+Hello AutoVolt Support,
+
+We have a critical situation with one of our fleet
+vehicles. Our AutoVolt A7 (fleet registration DE-AF-007)
+is completely inoperable this morning. The dashboard
+is showing fault code E501 and the vehicle will not
+start at all.
+
+This vehicle is used for daily operations and the
+downtime is causing significant disruption to our
+business. We need this resolved as a matter of urgency.
+
+All 8 of our AutoVolt vehicles are under standard
+warranty. Please advise on emergency service options
+and expected resolution time.
+
+Klaus Weber
+AutoFleet GmbH

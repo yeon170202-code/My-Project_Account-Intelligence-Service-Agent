@@ -1,0 +1,13 @@
+langchain
+langchain-anthropic
+langchain-community
+langchain-huggingface
+langgraph
+chromadb
+python-dotenv
+requests
+langdetect
+sentence-transformers
+anthropic
+fastapi
+uvicorn

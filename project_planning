@@ -1,0 +1,547 @@
+# EV Battery After-Sales & Sales Intelligence Agent — Project Plan
+
+## 1. Use Case
+
+### Problem Statement
+In the automotive EV battery sector, sales and service teams operate in
+silos despite serving the same customer. Service engineers lack visibility into a customer's sales tier and upgrade eligibility, while sales reps are
+unaware of open service issues that signal churn risk or upsell opportunity.
+Meanwhile, customer-facing response times are slow because reps must manually search multiple systems before drafting a reply.
+
+An AI agent can unify both contexts, retrieve the right information automatically, and draft a professional email response for rep review —
+reducing response time and improving customer experience.
+
+### Target Users
+- **Service engineers:** Handling battery fault reports, warranty claims,
+  and degradation complaints
+- **Sales representatives:** Handling upgrade inquiries, extended warranty
+  requests, and account development
+- **End customers:** Receiving timely, accurate, professional email responses
+
+### Current Process
+A customer sends an email reporting a battery issue or requesting an investigation. 
+A service engineer or sales rep reads the email, manually searches product documentation, warranty policies, and account/product history, drafts a response,
+and sends it — often taking hours or days per case.
+
+### How It Works (Proposed)
+1. Customer sends an email to a monitored inbox
+2. n8n detects the incoming email and triggers the agent
+3. Python agent classifies the request (service or sales)
+4. Agent retrieves relevant context via RAG (warranty policy, service bulletins, product catalog, account profile)
+5. Agent drafts a professional email response
+6. n8n routes the draft to the responsible sales or service rep for review
+7. Rep approves and sends — or edits and sends
+
+### Success Criteria
+- Agent correctly classifies service vs. sales requests in 90%+ of cases
+- Drafted emails are accurate, professional, and require minimal editing
+  in 85%+ of cases
+- Response preparation time reduced from hours to under 2 minutes
+- Zero incorrect warranty or pricing information in drafted emails
+- Escalation triggered correctly when request is outside agent knowledge
+
+## 2. Technology Stack
+
+### Selected Technologies
+
+- **Core LLM:** Anthropic Claude (claude-sonnet-4-20250514)
+- **RAG:** ChromaDB (vector store) + Anthropic embeddings + 6 synthetic knowledge base documents (PDF or .txt)
+- **Agent framework:** LangChain (retrieval layer) + LangGraph(classification and decision flow)
+- **Orchestration:** n8n (email trigger, rep notification, draft routing)
+- **Interface:** n8n workflow as the user-facing layer — no separate UI needed for PoC
+- **Tools:** Document retriever, Gmail API (email trigger), Anthropic API (LLM + embeddings)
+
+### Real API Integrations
+
+#### API Integration 1: Gmail API (Google Cloud)
+**Purpose:** Monitor a dedicated inbox for incoming customer
+emails and trigger the agent workflow automatically.
+**How it is used:**
+- n8n connects to Gmail API via OAuth2 to poll the inbox
+  at regular intervals (every 5 minutes)
+- When a new email arrives, n8n extracts sender, subject,
+  and body and passes them as structured input to the
+  Python agent via HTTP request
+- After the agent returns a drafted response, n8n uses
+  Gmail API to forward the draft to the responsible rep
+**Input:** Raw email object (sender, subject, body,
+timestamp)
+**Output:** Draft email delivered to rep inbox or
+Slack notification
+**Authentication:** OAuth2 via Google Cloud Console —
+credentials stored in .env, never committed to repo
+**Free tier:** Gmail API is free within standard
+Google account limits (sufficient for PoC)
+
+#### API Integration 2: Anthropic API
+**Purpose:** Core LLM for email classification, context
+synthesis, and professional email draft generation.
+**How it is used:**
+- LangChain calls Anthropic API to generate embeddings
+  for knowledge base documents during ingestion
+- LangGraph nodes call Anthropic API at each decision
+  point: classify request, synthesize retrieved context,
+  generate email draft, assess confidence for escalation
+- System prompt instructs Claude to only use retrieved
+  context, never infer beyond it, and to flag uncertainty
+  explicitly in the draft
+**Input:** System prompt + retrieved context chunks +
+customer email content
+**Output:** Structured email draft with greeting,
+body, next steps, and rep signature placeholder
+**Authentication:** API key stored in .env,
+never committed to repo
+**Cost management:** claude-sonnet-4-20250514 used
+for all calls; max_tokens capped at 1,000 per call
+to control costs during testing
+
+### Architecture Overview
+
+Gmail API (via n8n)
+↓
+n8n: extract sender, subject, body
+↓
+HTTP request → Python agent
+↓
+LangGraph Node 1: Parse & validate email input
+↓
+LangGraph Node 2: Classify → Service or Sales?
+↓                              ↓
+Service flow                 Sales flow
+↓                              ↓
+RAG: service bulletins       RAG: product catalog
+
+warranty policy            + pricing tiers
+account profile            + sales playbook
+↓                              ↓
+LangGraph Node 3: Assess retrieval confidence
+↓                              ↓
+Sufficient context?          Sufficient context?
+↓ Yes          ↓ No           ↓ Yes      ↓ No
+Draft email    Escalate       Draft email  Escalate
+(Anthropic API) with summary (Anthropic API) with summary
+↓                              ↓
+LangGraph Node 4: Format output
+↓
+HTTP response → n8n
+↓
+n8n: route draft to rep via Gmail API
+↓
+Rep reviews → approves → sends to customer
+
+### Error Handling, Retry Logic & Validation
+
+#### Input Validation
+- **Empty or malformed email body:** If n8n receives
+  an email with no body or fewer than 10 characters,
+  the workflow stops and routes directly to rep with
+  a flag: "Email body too short to process — manual
+  review required"
+- **Non-English language detection:** If the agent
+  detects the email is not in English, it flags the
+  draft with: "Original email appears to be in
+  [language] — draft generated in English, verify
+  with customer" and escalates to rep
+- **Missing account match:** If no account profile
+  matches the sender email, the agent proceeds with
+  general knowledge base context and flags: "Customer
+  account not found — verify identity before sending"
+
+#### API Failure Handling
+- **Anthropic API timeout or error:**
+  Retry up to 3 times with exponential backoff
+  (2s, 4s, 8s). If all retries fail, n8n sends
+  rep a notification: "Agent could not process
+  email — manual response required" with the
+  original email attached
+- **Gmail API failure:**
+  n8n built-in retry logic (3 attempts). If draft
+  delivery fails, fallback is to log the draft to
+  a local file and notify rep via a secondary
+  channel (e.g. Slack or backup email)
+- **ChromaDB retrieval returns no results:**
+  If retrieval returns zero chunks above similarity
+  threshold, agent skips RAG and escalates with
+  message: "No relevant knowledge base content
+  found — human response required"
+
+#### Confidence Threshold & Escalation Logic
+- After retrieval, the agent evaluates whether
+  retrieved chunks are relevant enough to draft
+  a reliable response
+- If the top retrieved chunk similarity score is
+  below 0.75, the agent treats the request as
+  out-of-scope and escalates
+- Escalation output always includes: original
+  email, classification attempt, retrieved
+  context summary, and reason for escalation
+
+#### Logging & Monitoring
+- Every agent run logs: timestamp, sender,
+  classification result, confidence score,
+  retrieval score, action taken (draft or escalate),
+  and response time
+- Logs stored in /logs/agent_runs.log
+- Errors logged separately in /logs/errors.log
+
+### Technology Justifications
+
+- **RAG** is needed because the agent must answer
+  from specific company documents — product specs,
+  warranty policies, service bulletins — rather than
+  from general LLM knowledge. Incorrect warranty or
+  pricing information in a customer email is a
+  critical failure.
+- **ChromaDB** runs locally with no external service
+  required, keeping the PoC self-contained and easy
+  to demonstrate to a client.
+- **LangChain** handles the retrieval pipeline:
+  ingesting documents, embedding them, and fetching
+  the most relevant chunks at query time.
+- **LangGraph** manages the classification and
+  decision flow: the agent first classifies the
+  request as service or sales, then follows the
+  appropriate retrieval and drafting path, or
+  escalates if confidence is low.
+- **n8n** handles all orchestration: monitoring the
+  inbox via Gmail API, triggering the Python agent,
+  and routing the drafted email to the right rep.
+  This makes the automation layer visible and
+  explainable to a non-technical client audience.
+- **Human-in-the-loop** (rep review before sending)
+  is a deliberate design choice for the PoC — it
+  builds trust with the client by keeping a human
+  accountable for every outbound email.
+
+### Alternatives Considered
+
+- **Pinecone** instead of ChromaDB: rejected for PoC
+  because it requires an external account and API key.
+  ChromaDB runs locally with no overhead.
+- **Pure LangChain agent** without LangGraph: rejected
+  because the service vs. sales classification creates
+  two distinct workflow paths requiring structured
+  state management.
+- **GPT-4o** instead of Claude: either works
+  technically. Claude chosen for stronger
+  instruction-following on structured outputs and
+  conservative behavior on uncertain information —
+  both critical when drafting customer-facing emails
+  with warranty and pricing details.
+- **Fully automated email sending** without rep
+  review: rejected for PoC stage. Human-in-the-loop
+  builds client trust and reduces risk of incorrect
+  information reaching the customer.
+- **Microsoft Graph API** instead of Gmail API:
+  valid alternative for enterprise clients using
+  Outlook. Gmail API chosen for PoC due to simpler
+  OAuth2 setup and free tier availability.
+
+### Knowledge Base Documents (Synthetic)
+
+| File | Content |
+|---|---|
+| `ev_battery_catalog.txt` | 3 battery models with specs, capacity, compatibility |
+| `warranty_policy.txt` | Warranty tiers, duration, coverage, claim process |
+| `service_bulletins.txt` | Known faults, fault codes, recommended fixes |
+| `sales_playbook.txt` | Upsell triggers, upgrade options, objection handling |
+| `account_profiles.txt` | 3 fictional customer accounts with vehicle, battery, history |
+| `pricing_tiers.txt` | Battery upgrade pricing, extended warranty options |
+
+
+## 3. MVP Scope
+
+### Included Features (MVP)
+
+- Monitor a dedicated email inbox via n8n (polling trigger)
+- Extract customer name, account reference, and request content
+  from incoming email
+- Classify request as service or sales using LangGraph
+- Retrieve relevant context via RAG from 6 synthetic knowledge
+  base documents
+- Cross-reference customer account profile (battery model,
+  warranty status, sales tier, service history)
+- Draft a professional, structured customer email response with:
+    - Personalized greeting
+    - Accurate technical or commercial information
+    - Clear next steps for the customer
+    - Rep signature placeholder
+- Route drafted email to responsible rep via n8n (email or Slack)
+- Escalate to rep with context summary if request cannot be
+  classified or answered confidently
+- English language only
+- Synthetic/fictional accounts and documents (no real CRM or
+  ERP integration)
+
+### Explicitly Excluded (v2+)
+
+- Direct email sending to customer without rep review
+- Real CRM or ERP integration (e.g. Salesforce, SAP)
+- Real customer inbox or live email account (demo uses
+  a controlled test inbox)
+- Multi-language support
+- Mobile or web interface for rep review
+- Analytics dashboard and performance reporting
+- Automated retraining or drift detection
+- Multi-product support beyond EV batteries
+- Integration with dealer management systems (DMS)
+- Automated scheduling of service appointments
+
+### Why This Scope
+
+The MVP focuses on one end-to-end journey: a customer email arrives,
+the agent retrieves the right context, drafts a professional response,
+and puts it in front of the right rep within minutes. The human-in-the-loop
+review step is intentional — it keeps the PoC low-risk and builds client
+trust before moving to full automation in v2.
+
+Everything excluded is either an integration concern (CRM, ERP, DMS)
+or a scale concern (multi-language, analytics) that only makes sense
+once the core drafting loop is validated.
+
+### Success Metrics
+
+- 90%+ correct classification of service vs. sales requests
+  on a test set of 10 emails
+- 85%+ of drafted emails rated as accurate and requiring
+  minimal editing in manual review
+- Response preparation time under 2 minutes from email receipt
+  to draft delivery to rep
+- Zero incorrect warranty or pricing statements in drafted emails
+- Escalation triggered correctly on all out-of-scope or
+  ambiguous test emails
+- Full demo run-through completable end-to-end without
+  manual intervention
+
+  ## 4. Risk Assessment
+
+| Risk | Probability | Impact | Mitigation |
+|---|---|---|---|
+| Agent misclassifies service vs. sales request | Medium | High | Test classification node separately with diverse email samples before testing full flow; add a fallback escalation path for low-confidence classification |
+| RAG retrieves irrelevant chunks, leading to incorrect warranty or pricing information in drafted email | Medium | High | Test retrieval separately before full agent testing; tune chunk size and overlap; prompt agent explicitly to escalate rather than guess when retrieved context is insufficient |
+| Agent hallucinates technical specifications or warranty terms not in the knowledge base | Medium | High | Instruct agent in system prompt to only use retrieved context; never infer or extrapolate; flag uncertainty explicitly in draft for rep review |
+| n8n email trigger fails to parse unstructured customer emails correctly | Medium | Medium | Use controlled test emails in demo with consistent structure; document known parsing limitations; add a raw email fallback field |
+| Drafted email tone is too generic or not professional enough for automotive B2C context | Medium | Medium | Engineer prompt carefully with tone instructions and a draft template; include 2-3 example emails in system prompt as few-shot guidance |
+| Scope creep during build phase (adding CRM, live inbox, or real accounts) | High | Medium | Strictly follow MVP feature list; log all new ideas in a v2 backlog; synthetic data and controlled inbox are non-negotiable for PoC |
+| n8n and Python integration breaks during demo | Low | High | Test full end-to-end flow at least twice before demo; prepare a fallback screencast recording of a successful run |
+| Knowledge base documents are too thin to cover realistic customer questions | Medium | Medium | Write documents with enough detail to cover at least 10 realistic test scenarios; review against test email set before building agent |
+| Legal or data privacy concerns raised by client during presentation | Low | High | Demo uses only synthetic fictional data; explicitly state this during presentation; note that real deployment would require GDPR and data handling review |
+| Client questions scalability beyond PoC during presentation | Medium | Low | Prepare a brief v2 roadmap slide covering CRM integration, live inbox, and multi-language support; frame PoC as deliberate first step |
+
+### Key Risk Summary
+
+The three highest priority risks are all related to **output accuracy** —
+misclassification, irrelevant retrieval, and hallucination. All three
+directly affect the quality of the customer-facing email draft, which
+is the core deliverable of this agent. Mitigating these requires
+careful prompt engineering, thorough retrieval testing, and a
+well-structured knowledge base before the full agent is assembled.
+
+The **n8n integration failure during demo** risk is low probability
+but high impact — a fallback screencast is a non-negotiable safety net
+for the presentation.
+
+Scope creep is rated high probability because the project is inherently
+extensible — every stakeholder who sees the demo will immediately ask
+for CRM integration or live email. A clear v2 backlog and firm MVP
+boundaries are the only mitigation.
+
+## 5. Implementation Plan
+
+### Phase 1 — Setup & Knowledge Base (Day 1, ~3 hours)
+
+**Goal:** Working environment with all synthetic documents ready to ingest.
+
+Tasks:
+- Create GitHub repository with folder structure
+- Set up Python virtual environment
+- Install dependencies (LangChain, ChromaDB, LangGraph, Anthropic SDK)
+- Write requirements.txt
+- Create 6 synthetic knowledge base documents:
+    - ev_battery_catalog.txt
+    - warranty_policy.txt
+    - service_bulletins.txt
+    - sales_playbook.txt
+    - account_profiles.txt
+    - pricing_tiers.txt
+- Create 10 test emails (6 service, 4 sales) for testing in Phase 3
+- Set up n8n instance and configure email polling trigger
+- Set up dedicated test Gmail or Outlook inbox for demo
+
+Milestone: All documents written, environment running, n8n
+polling test inbox successfully.
+
+### Phase 2 — Core Agent Development (Day 2-3, ~5 hours)
+
+**Goal:** Working RAG pipeline with classification and drafting flow.
+
+Tasks:
+- Build ingest.py:
+    - Load and chunk all 6 knowledge base documents
+    - Embed and store in ChromaDB
+    - Test retrieval with sample queries before proceeding
+- Build agent.py with LangGraph flow:
+    - Node 1: Parse incoming email (customer name, account
+      reference, request content)
+    - Node 2: Classify request — service or sales
+    - Node 3a (service): Retrieve service bulletins + warranty
+      policy + account profile
+    - Node 3b (sales): Retrieve product catalog + pricing tiers
+      + sales playbook + account profile
+    - Node 4: Draft professional customer email using
+      retrieved context
+    - Node 5: Escalate with context summary if classification
+      confidence is low or retrieval is insufficient
+- Engineer system prompt with:
+    - Tone and format instructions
+    - Explicit instruction to never infer beyond retrieved context
+    - 2-3 few-shot example email drafts
+- Test each node independently before testing full flow
+
+Milestone: Agent correctly classifies and drafts responses for
+test emails when run via terminal.
+
+### Phase 3 — n8n Integration & Testing (Day 4, ~3 hours)
+
+**Goal:** Full end-to-end flow running through n8n.
+
+Tasks:
+- Connect n8n email trigger to Python agent via webhook or
+  HTTP request node
+- Configure n8n output routing:
+    - Service requests → service rep notification (email or Slack)
+    - Sales requests → sales rep notification (email or Slack)
+    - Escalations → senior rep notification with context summary
+- Run full end-to-end test with all 10 test emails:
+    - 6 service emails (warranty claim, fault report, degradation
+      complaint)
+    - 4 sales emails (upgrade inquiry, extended warranty request,
+      pricing question, competitor comparison)
+- Document results:
+    - Classification accuracy
+    - Draft quality rating (1-5 per email)
+    - Escalation accuracy
+    - End-to-end response time
+- Fix prompt and retrieval issues based on test results
+- Record fallback screencast of successful full run
+
+Milestone: 90%+ classification accuracy, 85%+ draft quality,
+escalation triggers correctly, full run recorded.
+
+### Phase 4 — Demo Preparation & Documentation (Day 5, ~2 hours)
+
+**Goal:** Clean, presentable repository and compelling demo flow.
+
+Tasks:
+- Prepare demo script:
+    - Send test service email → show n8n trigger → show drafted
+      email arriving in rep inbox
+    - Send test sales email → show classification → show drafted
+      email with upsell framing
+    - Send out-of-scope email → show escalation with context summary
+- Write README.md (how to run + file map)
+- Write lab_summary.md (reflection paragraph)
+- Add screenshots of n8n workflow and drafted email outputs
+  to /docs folder
+- Final review of project_plan.md for completeness
+- Push everything to GitHub
+- Submit repository URL
+
+Milestone: Repository complete, demo script rehearsed,
+fallback screencast ready.
+
+### Folder Structure
+ev-battery-agent/
+├── docs/
+│   └── stories.md              ← Agile planning (user stories,
+│                                  tasks, estimates, DoD)
+├── src/
+│   ├── ingest.py               ← loads docs into ChromaDB
+│   ├── agent.py                ← LangGraph agent logic
+│   └── utils.py                ← shared helpers (logging,
+│                                  validation, retry logic)
+├── knowledge_base/
+│   ├── ev_battery_catalog.txt
+│   ├── warranty_policy.txt
+│   ├── service_bulletins.txt
+│   ├── sales_playbook.txt
+│   ├── account_profiles.txt
+│   └── pricing_tiers.txt
+├── test_emails/
+│   ├── service_01.txt          ← fault code report
+│   ├── service_02.txt          ← warranty claim
+│   ├── service_03.txt          ← capacity degradation
+│   ├── service_04.txt          ← cold weather complaint
+│   ├── service_05.txt          ← critical fault E501
+│   ├── service_06.txt          ← out of warranty repair
+│   ├── sales_01.txt            ← upgrade inquiry
+│   ├── sales_02.txt            ← extended warranty request
+│   ├── sales_03.txt            ← pricing question
+│   └── sales_04.txt            ← competitor comparison
+├── sample_outputs/
+│   ├── draft_service_01.txt    ← example generated drafts
+│   ├── draft_service_02.txt
+│   └── draft_sales_01.txt
+├── skills/
+│   ├── retrieval_skill.md      ← RAG skill documentation
+│   ├── classification_skill.md ← classification node docs
+│   └── drafting_skill.md       ← email drafting skill docs
+├── logs/
+│   ├── agent_runs.log          ← auto-generated, in .gitignore
+│   └── errors.log              ← auto-generated, in .gitignore
+├── AGENTS.md                   ← agent-facing specification
+├── project_plan.md             ← this document
+├── lab_summary.md              ← reflection paragraph
+├── requirements.txt
+├── .env                        ← API keys, never committed
+├── .gitignore
+└── README.md
+
+### Dependencies & Assumptions
+
+- Anthropic API key available before Phase 2
+- n8n instance running locally or via n8n cloud
+- Dedicated test inbox accessible by n8n (Gmail or Outlook)
+- All knowledge base documents are synthetic — no real customer data
+- No real CRM, ERP, or DMS integration required
+- Demo runs locally — no cloud deployment needed for PoC
+
+### Timeline Overview
+
+| Phase | Focus | Time Estimate |
+|---|---|---|
+| Phase 1 | Setup & Knowledge Base | Day 1 — ~3 hrs |
+| Phase 2 | Core Agent Development | Day 2-3 — ~5 hrs |
+| Phase 3 | n8n Integration & Testing | Day 4 — ~3 hrs |
+| Phase 4 | Demo Preparation & Docs | Day 5 — ~2 hrs |
+| **Total** | | **~13 hours** |
+
+## 6. Success Metrics
+
+- 90%+ correct classification of service vs. sales requests
+  across 10 test emails
+- 85%+ of drafted emails rated accurate and requiring minimal
+  editing in manual review
+- Zero incorrect warranty or pricing statements in any
+  drafted email
+- Response preparation time under 2 minutes from email receipt
+  to draft delivery to rep
+- Escalation triggered correctly on all out-of-scope or
+  ambiguous test emails
+- Full end-to-end demo run completable without manual
+  intervention
+- Repository clean, documented, and reproducible by a
+  third party
+
+Porject Planning Checklist✅
+ Section 1 — Use Case
+ Section 2 — Technology Stack
+ Section 3 — MVP Scope
+ Section 4 — Risk Assessment
+ Section 5 — Implementation Plan
+ Section 6 — Success Metrics
+
+
+Next Steps in Order
+Day 1: Start Phase 1 — generate all knowledge base documents 
+Day 2: Start Phase 2 — ingest.py and agent.py

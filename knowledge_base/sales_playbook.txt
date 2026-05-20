@@ -1,0 +1,63 @@
+EV Battery Sales Playbook
+
+UPSELL TRIGGERS
+Recommend upgrade or extended warranty when:
+- Customer reports recurring service issues (2+ cases
+  in 12 months) — signals dissatisfaction, upsell to
+  next battery tier or extended warranty
+- Customer asks about range anxiety or cold weather
+  performance — upsell from PowerCore 60 to PowerCore 90
+- Customer vehicle is compatible with higher-capacity
+  battery — present upgrade path proactively
+- Customer's standard warranty expires within 12 months
+  — offer extended warranty before eligibility window closes
+- Customer is a fleet operator (3+ vehicles) — offer
+  fleet pricing and premium warranty package
+
+UPGRADE PATHS
+PowerCore 60 → PowerCore 90:
+- Present as range and performance upgrade
+- Highlight NMC chemistry advantage in cold climates
+- Net upgrade cost: €18,500 minus €3,000 trade-in
+  credit for PowerCore 60 = €15,500
+- Installation time: 1 business day
+
+PowerCore 90 → PowerCore 120 Pro:
+- Present as future-proof, long-range solution
+- Highlight premium warranty inclusion
+- Net upgrade cost: €28,000 minus €5,000 trade-in
+  credit for PowerCore 90 = €23,000
+- Installation time: 1 business day
+- Note: Available Q3 2026 — take pre-orders now
+
+OBJECTION HANDLING
+Objection: "The battery is too expensive."
+Response: Present total cost of ownership over 8-12
+years vs. internal combustion engine maintenance costs.
+Highlight warranty coverage reducing unexpected costs.
+Offer extended warranty as cost certainty tool.
+
+Objection: "I am not sure the range is enough."
+Response: Review customer's actual usage data if available.
+PowerCore 90 covers 520 km — sufficient for 99% of
+European daily driving patterns. Offer test period
+or demo vehicle if available.
+
+Objection: "I want to wait for better technology."
+Response: PowerCore 120 Pro is available Q3 2026 and
+accepts pre-orders now. Alternatively, PowerCore 90
+is upgradeable and trade-in credit protects investment.
+
+FLEET PRICING
+3-5 vehicles: 5% discount on battery and warranty
+6-10 vehicles: 10% discount on battery and warranty
+11+ vehicles: Custom pricing — escalate to key
+account manager
+
+CUSTOMER LOYALTY TIERS
+Silver (1 battery purchased): Standard pricing,
+standard warranty
+Gold (2 batteries or 3+ years customer): 3% loyalty
+discount on upgrades and extended warranty
+Platinum (fleet or 5+ years customer): 7% loyalty
+discount, priority service, dedicated account manager

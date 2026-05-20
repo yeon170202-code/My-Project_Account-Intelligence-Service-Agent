@@ -1,0 +1,47 @@
+EV Battery Product Catalog
+
+PRODUCT 1: PowerCore 60
+Capacity: 60 kWh
+Range: up to 350 km
+Compatible vehicles: AutoVolt A3, AutoVolt A5
+Chemistry: Lithium Iron Phosphate (LFP)
+Charge cycles: 3,000 cycles to 80% capacity
+Fast charging: up to 100 kW DC
+Operating temperature: -20°C to 45°C
+Weight: 420 kg
+Dimensions: 1,800 x 1,400 x 150 mm
+Price: €12,000
+Availability: In stock
+
+PRODUCT 2: PowerCore 90
+Capacity: 90 kWh
+Range: up to 520 km
+Compatible vehicles: AutoVolt A5, AutoVolt A7
+Chemistry: Nickel Manganese Cobalt (NMC)
+Charge cycles: 2,500 cycles to 80% capacity
+Fast charging: up to 150 kW DC
+Operating temperature: -25°C to 50°C
+Weight: 580 kg
+Dimensions: 2,100 x 1,400 x 160 mm
+Price: €18,500
+Availability: In stock
+
+PRODUCT 3: PowerCore 120 Pro
+Capacity: 120 kWh
+Range: up to 700 km
+Compatible vehicles: AutoVolt A7, AutoVolt A9
+Chemistry: Nickel Manganese Cobalt (NMC)
+Charge cycles: 2,000 cycles to 80% capacity
+Fast charging: up to 250 kW DC
+Operating temperature: -30°C to 55°C
+Weight: 710 kg
+Dimensions: 2,400 x 1,400 x 170 mm
+Price: €28,000
+Availability: Available Q3 2026
+
+Common features across all models:
+- Battery Management System (BMS) included
+- Remote diagnostics capability
+- Over-the-air (OTA) firmware updates
+- CE and UN38.3 certified
+- 8-year manufacturer warranty (standard)
