@@ -1,0 +1,25 @@
+{
+  "headers": {
+    "host": "yeon--d.n8n.irn.hk",
+    "user-agent": "python-requests/2.32.5",
+    "content-length": "772",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "content-type": "application/json",
+    "via": "1.1 Caddy",
+    "x-forwarded-for": "95.117.132.254",
+    "x-forwarded-host": "yeon--d.n8n.irn.hk",
+    "x-forwarded-proto": "https"
+  },
+  "params": {},
+  "query": {},
+  "body": {
+    "id": "test-service_05",
+    "threadId": "test-thread-service_05",
+    "From": "k.weber@autofleet.de",
+    "Subject": "URGENT \u2014 Vehicle completely inoperable, fault code E501",
+    "snippet": "Hello AutoVolt Support,\n\nWe have a critical situation with one of our fleet\nvehicles. Our AutoVolt A7 (fleet registration DE-AF-007)\nis completely inoperable this morning. The dashboard\nis showing fault code E501 and the vehicle will not\nstart at all.\n\nThis vehicle is used for daily operations and the\ndowntime is causing significant disruption to our\nbusiness. We need this resolved as a matter of urgency.\n\nAll 8 of our AutoVolt vehicles are under standard\nwarranty. Please advise on emergency service options\nand expected resolution time.\n\nKlaus Weber\nAutoFleet GmbH"
+  },
+  "webhookUrl": "https://yeon--d.n8n.irn.hk/webhook-test/batch-test",
+  "executionMode": "test"
+}

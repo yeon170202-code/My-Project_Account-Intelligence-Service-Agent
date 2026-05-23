@@ -1,0 +1,30 @@
+{
+  "action": "draft",
+  "classification": "Service",
+  "subject": "Re: Fault code E204 on my AutoVolt A5",
+  "body": "Dear Yeon-Jeong,\n\nThank you for reaching out, and I'm sorry for the inconvenience the E204 fault and reduced range have caused over the past few days.\n\nBased on our service bulletin SB-002, fault code E204 indicates a cell group imbalance, typically caused by temperature cycling in extreme climates. The symptoms you describe \u2014 the E204 dashboard alert, reduced range, and slower charging \u2014 are all consistent with this issue.\n\nThe recommended resolution is a full battery conditioning cycle performed via the AutoVolt Service Tool (AST) at an authorized service center. This repair must not be attempted outside of an authorized facility, as the AST software is required. If the fault persists after two conditioning cycles, the affected cell module will need to be replaced.\n\nGood news on warranty coverage: your AutoVolt A5 (VIN AVTA5-2022-TM-00451, PowerCore 90, serial PC90-2022-1823) is covered under your Standard warranty through March 2030. Provided the vehicle has been operated within the specified temperature range, a cell module replacement (if required) would be covered. I also see from your service history that a conditioning cycle successfully resolved an E204 fault in June 2023, so we have a clear path forward.\n\nNext steps:\n1. Please schedule a service appointment with your nearest authorized AutoVolt service center so they can run the conditioning cycle via AST. [REVIEW: insert preferred scheduling link / service center contact for the customer's region]\n2. In the meantime, we recommend avoiding fast-charging where possible until the conditioning cycle is completed.\n3. If you'd like, reply to this email and we can help arrange the appointment on your behalf.\n\nThank you for being a valued Gold tier customer. Please don't hesitate to reach out if you have any further questions.\n\nKind regards,\n\nAutoVolt Customer Support",
+  "sender_email": "yeon.dullin@hotmail.com",
+  "message_id": "",
+  "thread_id": "",
+  "agent_notes": {
+    "classification_confidence": 0.99,
+    "top_retrieval_score": 1.0,
+    "sources_used": [
+      "account_profiles.txt",
+      "service_bulletins.txt"
+    ],
+    "flags": [
+      "[REVIEW: insert preferred scheduling link / service center contact for the customer's region]",
+      "Note for rep: Customer's account is ACCOUNT 001 (Yeon-Jeong Dullin). A duplicate VIN appears under a different name (Thomas M\u00fcller) in the retrieved context \u2014 please verify VIN/account integrity before booking service.",
+      "Note for rep: Upsell opportunity flagged on account \u2014 PowerCore 120 Pro eligibility (Q3 2026). Do not mention until availability confirmed."
+    ],
+    "account_matched": "ACCOUNT 001 \u2014 Yeon-Jeong Dullin",
+    "retrieval_debug": {
+      "top_source": "service_bulletins.txt",
+      "top_score": 1.0,
+      "top_preview": "BULLETIN SB-002: Fault Code E204 \u2014 Cell Imbalance Affected products: All PowerCore models Symptoms: Fault code E204 displayed on vehicle dashboard, reduced range, reduced chargi..."
+    },
+    "retrieval_query": "Fault code E204 on my AutoVolt A5\nHi,\n\nMy AutoVolt A5 has been showing fault code E204 on the\ndashboard for the past three days. I also noticed that\nmy range has dropped significantly \u2014 I used to get around\n480 km but now I am barely getting 350 km on a full charge.\n\nThe car is from 2022 and I believe it is still under\nwarranty. Can you please advise what this means and\nwhat I need to do next?\n\nThank you,\nYeon-Jeong Dullin\nFault code E204\nACCOUNT 001\nName: Yeon-Jeong Dullin \nEmail: yeon.dullin@hotmail.com\nVIN: AVTA5-2022-TM-00451\nVehicle: AutoVolt A5\nBattery model: PowerCore 90\nBattery serial number: PC90-2022-1823\nPurchase date: March 2022\nWarranty type: Standard (expires March 2030)\nExtended warranty eligible: No (2-year purchase window closed)\nLoyalty tier: Gold\nService history:\n- June 2023: Fault code E204 resolved via conditioning cycle\n- January 2024: Firmware update to v3.1.0 applied (SB-003)\n- November 2024: Routine health check \u2014 capacity at 91%\nOpen issues: None\nUpgrade eligibility: PowerCore 120 Pro (compatible vehicle)\nNotes: Gold tier customer, 2 service cases in 18 months.\nMonitor for upsell opportunity to PowerCore 120 Pro\nwhen Q3 2026 availability confirmed.\nACCOUNT 001\nName: Yeon-Jeong Dullin \nEmail: yeon.dullin@hotmail.com\nVIN: AVTA5-2022-TM-00451\nVehicle: AutoVolt A5\nBattery model: PowerCore 90\nBattery serial number: PC90-2022-1823\nPurchase date: March 2022\nWarranty type: Standard (expires March 2030)\nExtended warranty eligible: No (2-year purchase window closed)\nLoyalty tier: Gold\nService history:\n- June 2023: Fault code E204 resolved via conditioning cycle\n- January 2024: Firmware update to v3.1.0 applied (SB-003)\n- November 2024: Routine health check \u2014 capacity at 91%\nOpen issues: None\nUpgrade eligibility: PowerCore 120 Pro (compatible vehicle)\nNotes: Gold tier customer, 2 service cases in 18 months.\nMonitor for upsell opportunity to PowerCore 120 Pro\nwhen Q3 2026 availability confirmed."
+  },
+  "escalation": null
+}

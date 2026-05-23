@@ -1,0 +1,25 @@
+{
+  "action": "escalate",
+  "classification": "Service",
+  "subject": "Warranty claim for battery replacement",
+  "body": "Hello,\n\nI would like to formally request a warranty assessment\nfor my PowerCore 90 battery. I have had two service\ncases in the past 18 months and the battery performance\nhas not fully recovered after the last repair.\n\nI have my original proof of purchase and the VIN for\nmy AutoVolt A5. I would like to understand whether\nI qualify for a full battery replacement under my\ncurrent warranty.\n\nPlease let me know the next steps.\n\nBest regards,\nThomas M\u00fcller",
+  "sender_email": "thomas.mueller@email.com",
+  "message_id": "",
+  "thread_id": "",
+  "agent_notes": {
+    "classification_confidence": 0.95,
+    "top_retrieval_score": 0.69,
+    "sources_used": [
+      "account_profiles.txt"
+    ],
+    "flags": [],
+    "account_matched": "ACCOUNT 004 \u2014 Thomas M\u00fcller",
+    "retrieval_debug": {
+      "top_source": "account_profiles.txt",
+      "top_score": 0.69,
+      "top_preview": "ACCOUNT 001 Name: Thomas M\u00fcller Email: thomas.mueller@email.com VIN: AVTA5-2022-TM-00451 Vehicle: AutoVolt A5 Battery model: PowerCore 90 Battery serial number: PC90-2022-1823 P..."
+    },
+    "retrieval_query": "Warranty claim for battery replacement\nHello,\n\nI would like to formally request a warranty assessment\nfor my PowerCore 90 battery. I have had two service\ncases in the past 18 months and the battery performance\nhas not fully recovered after the last repair.\n\nI have my original proof of purchase and the VIN for\nmy AutoVolt A5. I would like to understand whether\nI qualify for a full battery replacement under my\ncurrent warranty.\n\nPlease let me know the next steps.\n\nBest regards,\nThomas M\u00fcller\nACCOUNT 004\nName: Thomas M\u00fcller\nEmail: thomas.mueller@email.com\nVIN: AVTA5-2022-TM-00752\nVehicle: AutoVolt A5\nBattery model: PowerCore 90\nBattery serial number: PC90-2022-1947\nPurchase date: October 2022\nWarranty type: Standard (expires October 2030)\nExtended warranty eligible: No (2-year purchase window closed)\nLoyalty tier: Silver\nService history:\n- July 2024: Fault code E204 \u2014 first conditioning cycle\n  applied (SB-002)\n- January 2025: Fault code E204 recurrence \u2014 second\n  conditioning cycle applied, cell module replacement\n  recommended but not performed\nOpen issues: Battery performance not fully recovered after\nlast repair. Customer has requested formal warranty\nassessment for full battery replacement.\nUpgrade eligibility: PowerCore 120 Pro (compatible vehicle)\nNotes: Silver tier, single vehicle. Two SB-002 service\ncases within 18 months with persistent symptoms \u2014 per\nSB-002 resolution clause, cell module replacement is\ncovered under standard warranty if vehicle operated\nwithin specified temperature range. Verify VIN and\nproof of purchase before confirming replacement.\nACCOUNT 004\nName: Thomas M\u00fcller\nEmail: thomas.mueller@email.com\nVIN: AVTA5-2022-TM-00752\nVehicle: AutoVolt A5\nBattery model: PowerCore 90\nBattery serial number: PC90-2022-1947\nPurchase date: October 2022\nWarranty type: Standard (expires October 2030)\nExtended warranty eligible: No (2-year purchase window closed)\nLoyalty tier: Silver\nService history:\n- July 2024: Fault code E204 \u2014 first conditioning cycle\n  applied (SB-002)\n- January 2025: Fault code E204 recurrence \u2014 second\n  conditioning cycle applied, cell module replacement\n  recommended but not performed\nOpen issues: Battery performance not fully recovered after\nlast repair. Customer has requested formal warranty\nassessment for full battery replacement.\nUpgrade eligibility: PowerCore 120 Pro (compatible vehicle)\nNotes: Silver tier, single vehicle. Two SB-002 service\ncases within 18 months with persistent symptoms \u2014 per\nSB-002 resolution clause, cell module replacement is\ncovered under standard warranty if vehicle operated\nwithin specified temperature range. Verify VIN and\nproof of purchase before confirming replacement."
+  },
+  "escalation": "ESCALATION NOTICE \u2014 HUMAN REVIEW REQUIRED\nReason: Top retrieval similarity 0.69 below threshold 0.75.\nClassification attempt: Service\nConfidence score: 0.95\nRetrieval result: Searched account_profiles.txt; nothing closely matched.\nOriginal email:\nFrom: thomas.mueller@email.com\nSubject: Warranty claim for battery replacement\nBody: Hello,\n\nI would like to formally request a warranty assessment\nfor my PowerCore 90 battery. I have had two service\ncases in the past 18 months and the battery performance\nhas not fully recovered after the last repair.\n\nI have my original proof of purchase and the VIN for\nmy AutoVolt A5. I would like to understand whether\nI qualify for a full battery replacement under my\ncurrent warranty.\n\nPlease let me know the next steps.\n\nBest regards,\nThomas M\u00fcller\nSuggested next steps for rep:\n- Review the knowledge base for missing content related to this query.\n- Respond manually using domain knowledge.\n"
+}

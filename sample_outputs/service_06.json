@@ -1,0 +1,19 @@
+{
+  "action": "escalate",
+  "classification": "Unclear",
+  "subject": "Repair cost inquiry \u2014 battery out of warranty",
+  "body": "Hello,\n\nI own an AutoVolt A5 with a PowerCore 90 battery that\nis no longer under warranty. The battery management\nsystem appears to have failed and a local technician\nhas told me it needs a BMS module replacement.\n\nBefore I proceed with the repair I would like to get\nan official quote from AutoVolt directly. Can you\nconfirm the cost of a BMS module replacement when\nthe vehicle is out of warranty?\n\nI would also like to understand whether there are\nany other options available to me such as a partial\nwarranty extension or a trade-in towards a new battery.\n\nThank you,\nMax Hoffmann",
+  "sender_email": "max.hoffmann@email.de",
+  "message_id": "",
+  "thread_id": "",
+  "agent_notes": {
+    "classification_confidence": 0.0,
+    "top_retrieval_score": 0.0,
+    "sources_used": [],
+    "flags": [],
+    "account_matched": null,
+    "retrieval_debug": null,
+    "retrieval_query": null
+  },
+  "escalation": "ESCALATION NOTICE \u2014 HUMAN REVIEW REQUIRED\nReason: Sender email does not match any account profile.\nClassification attempt: Unclear\nConfidence score: 0.00\nRetrieval result: Not attempted \u2014 email failed validation.\nOriginal email:\nFrom: max.hoffmann@email.de\nSubject: Repair cost inquiry \u2014 battery out of warranty\nBody: Hello,\n\nI own an AutoVolt A5 with a PowerCore 90 battery that\nis no longer under warranty. The battery management\nsystem appears to have failed and a local technician\nhas told me it needs a BMS module replacement.\n\nBefore I proceed with the repair I would like to get\nan official quote from AutoVolt directly. Can you\nconfirm the cost of a BMS module replacement when\nthe vehicle is out of warranty?\n\nI would also like to understand whether there are\nany other options available to me such as a partial\nwarranty extension or a trade-in towards a new battery.\n\nThank you,\nMax Hoffmann\nSuggested next steps for rep:\n- Review the original email and respond manually.\n"
+}

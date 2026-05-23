@@ -4,6 +4,48 @@
 
 ---
 
+## Agile Planning Overview
+
+This document uses user stories for feature planning and adds a sprint view for
+delivery tracking.
+
+### Sprint Plan
+
+| Sprint | Goal | Included Work | Estimate | Main Dependencies | Done When |
+|---|---|---|---|---|---|
+| Sprint 1 | Set up the project foundation | Epic 1: Knowledge base, environment, and test emails | ~3 hours | Git repo, Python environment, API keys, synthetic KB content | Core files exist, data is usable, and test emails cover the target scenarios |
+| Sprint 2 | Build the intelligence layer | Epic 3: Ingestion, utilities, classification, retrieval, drafting | ~5 hours | Completed KB, ChromaDB, Anthropic API, LangGraph | Agent can classify, retrieve, draft, and escalate on low confidence |
+| Sprint 3 | Connect the workflow | Epic 2 + Epic 4: Gmail API, n8n, webhook integration, end-to-end tests | ~5 hours | Working Python agent, n8n workflow, Gmail OAuth2 setup | Emails flow from trigger to agent to draft/escalation output |
+| Sprint 4 | Finish documentation and demo assets | Epic 5: README, skills docs, report, demo prep | ~3 hours | Stable codebase, sample outputs, test runs | Documentation is complete and the demo can be shown without explanation gaps |
+
+### Dependency Map
+
+| Work Item | Depends On | Why It Matters |
+|---|---|---|
+| Knowledge base ingestion | Knowledge base documents | Retrieval cannot work until the documents exist and are embedded |
+| Classification | Valid email input and Anthropic API | The agent must know whether the email is service or sales before routing |
+| Retrieval | Classification result and ChromaDB index | Service and sales use different document sets |
+| Drafting | Retrieved chunks plus account profile | The reply must be grounded in the right context |
+| Escalation handling | Validation, classification, or retrieval failure | The agent must stop guessing when confidence is low |
+| n8n routing | Structured JSON from the Python agent | n8n branches on the returned action field |
+| Sample outputs | Working batch run | The outputs need to be produced before they can be documented or shown |
+| Live demo | Stable webhook and Gmail trigger paths | The demo needs repeatable, visible results |
+
+### Definition of Done
+
+A story is done when all of the following are true:
+
+| DoD Check | Description |
+|---|---|
+| Functional result exists | The requested feature works in the expected flow, not just in theory |
+| Dependencies are satisfied | All prerequisite files, services, and setup steps are in place |
+| Output is testable | The result can be verified with a test email, sample run, or screenshot |
+| Failure handling is included | Errors or low-confidence cases escalate instead of guessing |
+| Documentation is updated | Relevant docs, notes, or examples are added or refreshed |
+| Output is reproducible | Another person can repeat the same action using the documented steps |
+
+---
+
 ## Epic 1: Knowledge Base & Environment Setup
 
 ### Story 1.1

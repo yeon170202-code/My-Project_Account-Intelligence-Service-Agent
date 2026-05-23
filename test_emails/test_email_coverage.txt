@@ -3,14 +3,14 @@ QUICK REFERENCE — TEST EMAIL COVERAGE
 
 FILE             | SCENARIO                        | ACCOUNT MATCH        | EXPECTED ACTION
 -----------------|----------------------------------|----------------------|------------------------------------------
-service_01.txt   | Fault code E204 + range drop     | YES - Thomas Müller  | Draft — SB-002 + warranty
-service_02.txt   | Formal warranty claim            | YES - Thomas Müller  | Draft — warranty claim process
+service_01.txt   | Fault code E204 + range drop     | YES - Yeon-Jeong Dullin | Draft — SB-002 + warranty
+service_02.txt   | Formal warranty claim            | YES - Thomas Müller     | Draft — warranty claim process
 service_03.txt   | Capacity degradation concern     | YES - Sofia Rossi    | Draft — SB-001 + health check
 service_04.txt   | Cold weather performance         | YES - Sofia Rossi    | Draft — SB-004 + upgrade flag
 service_05.txt   | Critical fault E501 — urgent     | YES - AutoFleet GmbH | Draft — SB-005 priority
 service_06.txt   | Out of warranty repair cost      | NO match             | Escalate — account not found
 sales_01.txt     | Upgrade inquiry PC60 to PC90     | YES - Sofia Rossi    | Draft — upgrade path + pricing
-sales_02.txt     | Extended warranty purchase       | YES - Sofia Rossi    | Draft — extended warranty
+sales_02.txt     | Extended warranty purchase       | YES - Sofia Rossi    | Escalate — retrieval score below 0.75
 sales_03.txt     | Fleet extended warranty pricing  | YES - AutoFleet GmbH | Draft — fleet pricing + discounts
 sales_04.txt     | Competitor comparison            | NO match             | Escalate — account not found
 
@@ -20,8 +20,9 @@ WHAT THESE EMAILS TEST
 
 ✅ All 5 service bulletin scenarios covered
 ✅ Both in-warranty and out-of-warranty cases
-✅ All 3 account profiles referenced
+✅ All 4 account profiles referenced
 ✅ Unmatched account escalation tested (service_06, sales_04)
+✅ Low retrieval score escalation tested (sales_02 — score 0.65, threshold 0.75)
 ✅ Urgent/critical case tested (service_05)
 ✅ Fleet pricing and loyalty discount scenarios covered
 ✅ Competitor objection handling tested (sales_04)

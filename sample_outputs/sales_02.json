@@ -1,0 +1,25 @@
+{
+  "headers": {
+    "host": "yeon--d.n8n.irn.hk",
+    "user-agent": "python-requests/2.32.5",
+    "content-length": "624",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "content-type": "application/json",
+    "via": "1.1 Caddy",
+    "x-forwarded-for": "95.117.132.254",
+    "x-forwarded-host": "yeon--d.n8n.irn.hk",
+    "x-forwarded-proto": "https"
+  },
+  "params": {},
+  "query": {},
+  "body": {
+    "id": "test-sales_02",
+    "threadId": "test-thread-sales_02",
+    "From": "sofia.rossi@fleetmail.it",
+    "Subject": "Extending my warranty before it expires",
+    "snippet": "Hello,\n\nI recently received a notification that my extended\nwarranty eligibility window is closing soon. I would\nlike to understand what the extended warranty covers\ncompared to my current standard warranty and how much\nit would cost for my PowerCore 60.\n\nCan you also confirm the exact deadline by which I\nneed to purchase the extended warranty to remain eligible?\n\nI would like to make a decision as soon as possible.\n\nBest regards,\nSofia Rossi"
+  },
+  "webhookUrl": "https://yeon--d.n8n.irn.hk/webhook-test/batch-test",
+  "executionMode": "test"
+}

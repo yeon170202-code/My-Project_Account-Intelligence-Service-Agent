@@ -1,0 +1,26 @@
+{
+  "action": "escalate",
+  "classification": "Service",
+  "subject": "Very poor range in cold weather",
+  "body": "Hi,\n\nI live in Milan and during the winter months I have been\nexperiencing very poor range with my PowerCore 60. At\ntemperatures below minus 10 degrees Celsius my range\ndrops by more than 40 percent which makes the car\nalmost unusable for longer trips in winter.\n\nI contacted a local dealer and they told me this is\nnormal for this battery type but I find this level of\ndegradation unacceptable for a battery at this price point.\n\nCan you explain what is happening and what options\nI have to resolve this?\n\nThanks,\nSofia Rossi",
+  "sender_email": "sofia.rossi@fleetmail.it",
+  "message_id": "",
+  "thread_id": "",
+  "agent_notes": {
+    "classification_confidence": 0.82,
+    "top_retrieval_score": 0.58,
+    "sources_used": [
+      "account_profiles.txt",
+      "service_bulletins.txt"
+    ],
+    "flags": [],
+    "account_matched": "ACCOUNT 002 \u2014 Sofia Rossi",
+    "retrieval_debug": {
+      "top_source": "service_bulletins.txt",
+      "top_score": 0.58,
+      "top_preview": "BULLETIN SB-004: Reduced Performance in Cold Weather Affected products: PowerCore 60 Symptoms: Range reduction of more than 40% at temperatures below -10\u00b0C Root cause: LFP chemi..."
+    },
+    "retrieval_query": "Very poor range in cold weather\nHi,\n\nI live in Milan and during the winter months I have been\nexperiencing very poor range with my PowerCore 60. At\ntemperatures below minus 10 degrees Celsius my range\ndrops by more than 40 percent which makes the car\nalmost unusable for longer trips in winter.\n\nI contacted a local dealer and they told me this is\nnormal for this battery type but I find this level of\ndegradation unacceptable for a battery at this price point.\n\nCan you explain what is happening and what options\nI have to resolve this?\n\nThanks,\nSofia Rossi\nACCOUNT 002\nName: Sofia Rossi\nEmail: sofia.rossi@fleetmail.it\nVIN: AVTA3-2023-SR-00892\nVehicle: AutoVolt A3\nBattery model: PowerCore 60\nBattery serial number: PC60-2023-0341\nPurchase date: September 2023\nWarranty type: Standard (expires September 2031)\nExtended warranty eligible: Yes (within 2-year window,\nexpires September 2025)\nLoyalty tier: Silver\nService history:\n- February 2024: Cold weather performance complaint,\n  firmware update v2.4.0 applied (SB-004)\nOpen issues: Extended warranty offer not yet accepted\nUpgrade eligibility: PowerCore 90 (compatible vehicle)\nNotes: Silver tier, single vehicle, cold climate location\n(Milan). Extended warranty eligibility closes September\n2025 \u2014 priority outreach recommended. PowerCore 90\nupgrade addresses cold weather performance concern.\nACCOUNT 002\nName: Sofia Rossi\nEmail: sofia.rossi@fleetmail.it\nVIN: AVTA3-2023-SR-00892\nVehicle: AutoVolt A3\nBattery model: PowerCore 60\nBattery serial number: PC60-2023-0341\nPurchase date: September 2023\nWarranty type: Standard (expires September 2031)\nExtended warranty eligible: Yes (within 2-year window,\nexpires September 2025)\nLoyalty tier: Silver\nService history:\n- February 2024: Cold weather performance complaint,\n  firmware update v2.4.0 applied (SB-004)\nOpen issues: Extended warranty offer not yet accepted\nUpgrade eligibility: PowerCore 90 (compatible vehicle)\nNotes: Silver tier, single vehicle, cold climate location\n(Milan). Extended warranty eligibility closes September\n2025 \u2014 priority outreach recommended. PowerCore 90\nupgrade addresses cold weather performance concern."
+  },
+  "escalation": "ESCALATION NOTICE \u2014 HUMAN REVIEW REQUIRED\nReason: Top retrieval similarity 0.58 below threshold 0.75.\nClassification attempt: Service\nConfidence score: 0.82\nRetrieval result: Searched account_profiles.txt, service_bulletins.txt; nothing closely matched.\nOriginal email:\nFrom: sofia.rossi@fleetmail.it\nSubject: Very poor range in cold weather\nBody: Hi,\n\nI live in Milan and during the winter months I have been\nexperiencing very poor range with my PowerCore 60. At\ntemperatures below minus 10 degrees Celsius my range\ndrops by more than 40 percent which makes the car\nalmost unusable for longer trips in winter.\n\nI contacted a local dealer and they told me this is\nnormal for this battery type but I find this level of\ndegradation unacceptable for a battery at this price point.\n\nCan you explain what is happening and what options\nI have to resolve this?\n\nThanks,\nSofia Rossi\nSuggested next steps for rep:\n- Review the knowledge base for missing content related to this query.\n- Respond manually using domain knowledge.\n"
+}

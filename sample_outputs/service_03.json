@@ -1,0 +1,26 @@
+{
+  "action": "escalate",
+  "classification": "Service",
+  "subject": "Battery capacity seems to be degrading faster than expected",
+  "body": "Good morning,\n\nI purchased my AutoVolt A3 with the PowerCore 60 battery\nin September 2023 and I am concerned about the rate of\ncapacity degradation I am experiencing.\n\nAfter less than 18 months of use the battery seems to\nbe losing charge faster than I would expect for a battery\nat this age. I have not received any fault codes but the\nrange is noticeably shorter than when I first purchased\nthe vehicle.\n\nIs this normal behavior or could there be an issue with\nmy battery? What can you do to help?\n\nThank you,\nSofia Rossi",
+  "sender_email": "sofia.rossi@fleetmail.it",
+  "message_id": "",
+  "thread_id": "",
+  "agent_notes": {
+    "classification_confidence": 0.95,
+    "top_retrieval_score": 0.64,
+    "sources_used": [
+      "account_profiles.txt",
+      "service_bulletins.txt"
+    ],
+    "flags": [],
+    "account_matched": "ACCOUNT 002 \u2014 Sofia Rossi",
+    "retrieval_debug": {
+      "top_source": "service_bulletins.txt",
+      "top_score": 0.64,
+      "top_preview": "BULLETIN SB-001: Capacity Degradation Above Normal Rate Affected products: PowerCore 60, PowerCore 90 Symptoms: Battery capacity drops below 80% within first 1,000 charge cycles..."
+    },
+    "retrieval_query": "Battery capacity seems to be degrading faster than expected\nGood morning,\n\nI purchased my AutoVolt A3 with the PowerCore 60 battery\nin September 2023 and I am concerned about the rate of\ncapacity degradation I am experiencing.\n\nAfter less than 18 months of use the battery seems to\nbe losing charge faster than I would expect for a battery\nat this age. I have not received any fault codes but the\nrange is noticeably shorter than when I first purchased\nthe vehicle.\n\nIs this normal behavior or could there be an issue with\nmy battery? What can you do to help?\n\nThank you,\nSofia Rossi\nACCOUNT 002\nName: Sofia Rossi\nEmail: sofia.rossi@fleetmail.it\nVIN: AVTA3-2023-SR-00892\nVehicle: AutoVolt A3\nBattery model: PowerCore 60\nBattery serial number: PC60-2023-0341\nPurchase date: September 2023\nWarranty type: Standard (expires September 2031)\nExtended warranty eligible: Yes (within 2-year window,\nexpires September 2025)\nLoyalty tier: Silver\nService history:\n- February 2024: Cold weather performance complaint,\n  firmware update v2.4.0 applied (SB-004)\nOpen issues: Extended warranty offer not yet accepted\nUpgrade eligibility: PowerCore 90 (compatible vehicle)\nNotes: Silver tier, single vehicle, cold climate location\n(Milan). Extended warranty eligibility closes September\n2025 \u2014 priority outreach recommended. PowerCore 90\nupgrade addresses cold weather performance concern.\nACCOUNT 002\nName: Sofia Rossi\nEmail: sofia.rossi@fleetmail.it\nVIN: AVTA3-2023-SR-00892\nVehicle: AutoVolt A3\nBattery model: PowerCore 60\nBattery serial number: PC60-2023-0341\nPurchase date: September 2023\nWarranty type: Standard (expires September 2031)\nExtended warranty eligible: Yes (within 2-year window,\nexpires September 2025)\nLoyalty tier: Silver\nService history:\n- February 2024: Cold weather performance complaint,\n  firmware update v2.4.0 applied (SB-004)\nOpen issues: Extended warranty offer not yet accepted\nUpgrade eligibility: PowerCore 90 (compatible vehicle)\nNotes: Silver tier, single vehicle, cold climate location\n(Milan). Extended warranty eligibility closes September\n2025 \u2014 priority outreach recommended. PowerCore 90\nupgrade addresses cold weather performance concern."
+  },
+  "escalation": "ESCALATION NOTICE \u2014 HUMAN REVIEW REQUIRED\nReason: Top retrieval similarity 0.64 below threshold 0.75.\nClassification attempt: Service\nConfidence score: 0.95\nRetrieval result: Searched account_profiles.txt, service_bulletins.txt; nothing closely matched.\nOriginal email:\nFrom: sofia.rossi@fleetmail.it\nSubject: Battery capacity seems to be degrading faster than expected\nBody: Good morning,\n\nI purchased my AutoVolt A3 with the PowerCore 60 battery\nin September 2023 and I am concerned about the rate of\ncapacity degradation I am experiencing.\n\nAfter less than 18 months of use the battery seems to\nbe losing charge faster than I would expect for a battery\nat this age. I have not received any fault codes but the\nrange is noticeably shorter than when I first purchased\nthe vehicle.\n\nIs this normal behavior or could there be an issue with\nmy battery? What can you do to help?\n\nThank you,\nSofia Rossi\nSuggested next steps for rep:\n- Review the knowledge base for missing content related to this query.\n- Respond manually using domain knowledge.\n"
+}

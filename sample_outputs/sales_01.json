@@ -1,0 +1,26 @@
+{
+  "action": "escalate",
+  "classification": "Sales",
+  "subject": "Interested in upgrading to a higher capacity battery",
+  "body": "Hi,\n\nFollowing my recent experience with cold weather\nperformance I have been thinking about upgrading\nmy PowerCore 60 to a higher capacity battery that\nperforms better in low temperatures.\n\nI understand there is a PowerCore 90 available.\nCould you please send me information about this\nproduct including the upgrade cost, what trade-in\nvalue I would receive for my current battery, and\nhow long the installation would take?\n\nI would also like to know if there are any current\npromotions or loyalty discounts available.\n\nThank you,\nSofia Rossi",
+  "sender_email": "sofia.rossi@fleetmail.it",
+  "message_id": "",
+  "thread_id": "",
+  "agent_notes": {
+    "classification_confidence": 0.98,
+    "top_retrieval_score": 0.73,
+    "sources_used": [
+      "pricing_tiers.txt",
+      "sales_playbook.txt"
+    ],
+    "flags": [],
+    "account_matched": "ACCOUNT 002 \u2014 Sofia Rossi",
+    "retrieval_debug": {
+      "top_source": "pricing_tiers.txt",
+      "top_score": 0.73,
+      "top_preview": "UPGRADE PRICING (battery trade-in credit applied) PowerCore 60 \u2192 PowerCore 90: List price: \u20ac18,500 Trade-in credit: \u20ac3,000 Net customer cost: \u20ac15,500 Installation: Included Lead..."
+    },
+    "retrieval_query": "Interested in upgrading to a higher capacity battery\nHi,\n\nFollowing my recent experience with cold weather\nperformance I have been thinking about upgrading\nmy PowerCore 60 to a higher capacity battery that\nperforms better in low temperatures.\n\nI understand there is a PowerCore 90 available.\nCould you please send me information about this\nproduct including the upgrade cost, what trade-in\nvalue I would receive for my current battery, and\nhow long the installation would take?\n\nI would also like to know if there are any current\npromotions or loyalty discounts available.\n\nThank you,\nSofia Rossi"
+  },
+  "escalation": "ESCALATION NOTICE \u2014 HUMAN REVIEW REQUIRED\nReason: Top retrieval similarity 0.73 below threshold 0.75.\nClassification attempt: Sales\nConfidence score: 0.98\nRetrieval result: Searched pricing_tiers.txt, sales_playbook.txt; nothing closely matched.\nOriginal email:\nFrom: sofia.rossi@fleetmail.it\nSubject: Interested in upgrading to a higher capacity battery\nBody: Hi,\n\nFollowing my recent experience with cold weather\nperformance I have been thinking about upgrading\nmy PowerCore 60 to a higher capacity battery that\nperforms better in low temperatures.\n\nI understand there is a PowerCore 90 available.\nCould you please send me information about this\nproduct including the upgrade cost, what trade-in\nvalue I would receive for my current battery, and\nhow long the installation would take?\n\nI would also like to know if there are any current\npromotions or loyalty discounts available.\n\nThank you,\nSofia Rossi\nSuggested next steps for rep:\n- Review the knowledge base for missing content related to this query.\n- Respond manually using domain knowledge.\n"
+}

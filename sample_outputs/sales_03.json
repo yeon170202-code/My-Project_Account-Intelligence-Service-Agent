@@ -1,0 +1,27 @@
+{
+  "action": "escalate",
+  "classification": "Sales",
+  "subject": "Extended warranty pricing for our fleet",
+  "body": "Hello,\n\nWe operate a fleet of 8 AutoVolt A7 vehicles with\nPowerCore 90 batteries. I understand that 3 of our\nunits are still within the extended warranty eligibility\nwindow.\n\nCould you please provide a detailed pricing breakdown\nfor extended warranty coverage on these 3 units,\nincluding any fleet discounts and loyalty discounts\nthat apply to our account?\n\nWe would also like to understand what additional\nbenefits the extended warranty provides compared to\nour current standard warranty coverage.\n\nThank you,\nKlaus Weber\nAutoFleet GmbH",
+  "sender_email": "k.weber@autofleet.de",
+  "message_id": "",
+  "thread_id": "",
+  "agent_notes": {
+    "classification_confidence": 0.97,
+    "top_retrieval_score": 0.7,
+    "sources_used": [
+      "account_profiles.txt",
+      "pricing_tiers.txt",
+      "sales_playbook.txt"
+    ],
+    "flags": [],
+    "account_matched": "ACCOUNT 003 \u2014 AutoFleet GmbH",
+    "retrieval_debug": {
+      "top_source": "pricing_tiers.txt",
+      "top_score": 0.7,
+      "top_preview": "EXAMPLE PRICING CALCULATION Customer: AutoFleet GmbH (Platinum, 8 vehicles) Product: Extended warranty for PowerCore 90 List price: \u20ac2,500 per unit Platinum discount (7%): -\u20ac175..."
+    },
+    "retrieval_query": "Extended warranty pricing for our fleet\nHello,\n\nWe operate a fleet of 8 AutoVolt A7 vehicles with\nPowerCore 90 batteries. I understand that 3 of our\nunits are still within the extended warranty eligibility\nwindow.\n\nCould you please provide a detailed pricing breakdown\nfor extended warranty coverage on these 3 units,\nincluding any fleet discounts and loyalty discounts\nthat apply to our account?\n\nWe would also like to understand what additional\nbenefits the extended warranty provides compared to\nour current standard warranty coverage.\n\nThank you,\nKlaus Weber\nAutoFleet GmbH"
+  },
+  "escalation": "ESCALATION NOTICE \u2014 HUMAN REVIEW REQUIRED\nReason: Top retrieval similarity 0.70 below threshold 0.75.\nClassification attempt: Sales\nConfidence score: 0.97\nRetrieval result: Searched account_profiles.txt, pricing_tiers.txt, sales_playbook.txt; nothing closely matched.\nOriginal email:\nFrom: k.weber@autofleet.de\nSubject: Extended warranty pricing for our fleet\nBody: Hello,\n\nWe operate a fleet of 8 AutoVolt A7 vehicles with\nPowerCore 90 batteries. I understand that 3 of our\nunits are still within the extended warranty eligibility\nwindow.\n\nCould you please provide a detailed pricing breakdown\nfor extended warranty coverage on these 3 units,\nincluding any fleet discounts and loyalty discounts\nthat apply to our account?\n\nWe would also like to understand what additional\nbenefits the extended warranty provides compared to\nour current standard warranty coverage.\n\nThank you,\nKlaus Weber\nAutoFleet GmbH\nSuggested next steps for rep:\n- Review the knowledge base for missing content related to this query.\n- Respond manually using domain knowledge.\n"
+}

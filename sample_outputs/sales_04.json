@@ -1,0 +1,25 @@
+{
+  "headers": {
+    "host": "yeon--d.n8n.irn.hk",
+    "user-agent": "python-requests/2.32.5",
+    "content-length": "762",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "content-type": "application/json",
+    "via": "1.1 Caddy",
+    "x-forwarded-for": "95.117.132.254",
+    "x-forwarded-host": "yeon--d.n8n.irn.hk",
+    "x-forwarded-proto": "https"
+  },
+  "params": {},
+  "query": {},
+  "body": {
+    "id": "test-sales_04",
+    "threadId": "test-thread-sales_04",
+    "From": "peter.schmidt@email.de",
+    "Subject": "Comparing AutoVolt PowerCore 90 with a competitor battery",
+    "snippet": "Hello,\n\nI am currently evaluating EV battery options for my\nAutoVolt A5 and I have received a competing offer\nfrom another manufacturer for a 85 kWh battery at\na significantly lower price than your PowerCore 90.\n\nBefore I make a decision I would like to understand\nwhat makes the PowerCore 90 a better choice in terms\nof performance, warranty coverage, and total cost\nof ownership over 8 to 10 years.\n\nCould you also confirm whether the PowerCore 120 Pro\nwill be available soon and whether it would be worth\nwaiting for that model instead?\n\nThank you,\nPeter Schmidt"
+  },
+  "webhookUrl": "https://yeon--d.n8n.irn.hk/webhook-test/batch-test",
+  "executionMode": "test"
+}

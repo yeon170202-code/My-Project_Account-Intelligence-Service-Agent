@@ -67,3 +67,31 @@ Notes: Platinum tier fleet customer. High value account.
 3 extended warranty units closing eligibility in 2025.
 Fleet pricing: 10% discount applies. Escalate any
 dissatisfaction immediately to key account manager.
+
+ACCOUNT 004
+Name: Thomas Müller
+Email: thomas.mueller@email.com
+VIN: AVTA5-2022-TM-00752
+Vehicle: AutoVolt A5
+Battery model: PowerCore 90
+Battery serial number: PC90-2022-1947
+Purchase date: October 2022
+Warranty type: Standard (expires October 2030)
+Extended warranty eligible: No (2-year purchase window closed)
+Loyalty tier: Silver
+Service history:
+- July 2024: Fault code E204 — first conditioning cycle
+  applied (SB-002)
+- January 2025: Fault code E204 recurrence — second
+  conditioning cycle applied, cell module replacement
+  recommended but not performed
+Open issues: Battery performance not fully recovered after
+last repair. Customer has requested formal warranty
+assessment for full battery replacement.
+Upgrade eligibility: PowerCore 120 Pro (compatible vehicle)
+Notes: Silver tier, single vehicle. Two SB-002 service
+cases within 18 months with persistent symptoms — per
+SB-002 resolution clause, cell module replacement is
+covered under standard warranty if vehicle operated
+within specified temperature range. Verify VIN and
+proof of purchase before confirming replacement.
